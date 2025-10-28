@@ -1,0 +1,294 @@
+/* FUENTE Y BASE */
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    color: #333;
+    background-color: #f7f7f7;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.cv-container {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* COLUMNA IZQUIERDA */
+.cv-sidebar {
+    background-color: #1B2A41;
+    color: #fff;
+    width: 32%;
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.cv-sidebar h2 {
+    color: #f0c808;
+    font-size: 18px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #f0c808;
+    padding-bottom: 5px;
+}
+
+.cv-sidebar p, 
+.cv-sidebar li {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.cv-sidebar ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+/* COLUMNA DERECHA */
+.cv-main {
+    background-color: #fff;
+    width: 68%;
+    padding: 40px 60px;
+}
+
+/* ENCABEZADO */
+.cv-header h1 {
+    font-size: 28px;
+    color: #1B2A41;
+    margin: 0;
+    font-weight: 700;
+}
+
+.cv-header h3 {
+    font-size: 16px;
+    color: #555;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+.cv-header hr {
+    border: 1px solid #ddd;
+    margin: 10px 0 5px 0;
+}
+
+.cv-header p {
+    font-size: 13px;
+    color: #666;
+}
+
+/* SECCIONES */
+.cv-section {
+    margin-top: 30px;
+}
+
+.cv-section h2 {
+    color: #1B2A41;
+    font-size: 18px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #f0c808;
+    padding-bottom: 5px;
+}
+
+.cv-section h3 {
+    font-size: 16px;
+    color: #1B2A41;
+    margin-bottom: 4px;
+}
+
+.cv-section .puesto {
+    font-weight: 600;
+    font-size: 14px;
+    color: #444;
+    margin-bottom: 5px;
+}
+
+.cv-section p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #333;
+}
+
+/* BOTONES */
+.btn-vermas, .btn-enviar {
+    background-color: #1B2A41;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.btn-vermas:hover, .btn-enviar:hover {
+    background-color: #f0c808;
+    color: #1B2A41;
+}
+
+.extra {
+    display: inline;
+}
+
+.oculto {
+    display: none;
+}
+
+/* FORMULARIO */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 400px;
+}
+
+input, textarea {
+    padding: 8px;
+    font-family: inherit;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #f0c808;
+    box-shadow: 0 0 5px rgba(240,200,8,0.4);
+}
+
+#confirmacion {
+    color: green;
+    margin-top: 10px;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.5s ease;
+}
+
+#confirmacion.mostrar {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- ANIMACIONES SUAVES Y EFECTOS HOVER --- */
+
+/* Transiciones generales */
+* {
+    transition: all 0.3s ease-in-out;
+}
+
+/* Aparición progresiva del contenido */
+.cv-main, .cv-sidebar {
+    opacity: 0;
+    transform: translateY(15px);
+    animation: fadeInUp 1s ease forwards;
+}
+
+.cv-sidebar {
+    animation-delay: 0.2s;
+}
+.cv-main {
+    animation-delay: 0.5s;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Títulos con línea amarilla animada */
+.cv-section h2 {
+    position: relative;
+    display: inline-block;
+}
+
+.cv-section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: #f0c808;
+    transition: width 0.4s ease;
+}
+
+.cv-section h2:hover::after {
+    width: 100%;
+}
+
+/* Artículos laborales con sombreado al pasar */
+.cv-section article {
+    background-color: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.cv-section article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+/* Botones con efecto de brillo */
+.btn-vermas, .btn-enviar {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-vermas::after, .btn-enviar::after {
+    content: "";
+    position: absolute;
+    left: -100%;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.25);
+    transition: left 0.4s ease;
+}
+
+.btn-vermas:hover::after, .btn-enviar:hover::after {
+    left: 0;
+
+}
+/* --- Estilos para la barra lateral (fondo azul) --- */
+.cv-sidebar {
+  background-color: #0d223f; /* azul oscuro */
+  color: #ffffff; /* texto blanco */
+  padding: 20px;
+}
+
+/* --- Asegura que todos los textos internos sean blancos --- */
+.cv-sidebar h1,
+.cv-sidebar h2,
+.cv-sidebar h3,
+.cv-sidebar p,
+.cv-sidebar li,
+.cv-sidebar strong,
+.cv-sidebar a {
+  color: #ffffff;
+}
+
+/* --- Opcional: mejora contraste de enlaces --- */
+.cv-sidebar a {
+  color: #ffd700; /* amarillo dorado para resaltar */
+  text-decoration: none;
+}
+
+.cv-sidebar a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+body {
+  font-size: 12px; /* antes era el tamaño por defecto del navegador (~13px) */
+}
+
+
